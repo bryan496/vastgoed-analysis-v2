@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Opknapwoning Finder · Amstelveen</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0b09;
+  --s1:#111310;
+  --s2:#181a16;
+  --s3:#1f221c;
+  --border:#2a2e26;
+  --border2:#353a2f;
+  --accent:#d4f072;
+  --accent2:#a8c45a;
+  --accent-dim:rgba(212,240,114,0.08);
+  --text:#e6ebe0;
+  --muted:#7a8570;
+  --dim:#3a4033;
+  --red:#f07272;
+  --yellow:#f0d472;
+  --green:#d4f072;
+  --r:10px;
+  --r-lg:16px;
+}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+.app{max-width:900px;margin:0 auto;padding:36px 20px 80px}
+
+/* ── HEADER ── */
+.hdr{margin-bottom:32px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hdr-left{}
+.hdr-eyebrow{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--accent);letter-spacing:0.18em;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.hdr-eyebrow::before{content:'';width:24px;height:1px;background:var(--accent)}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,6vw,52px);font-weight:500;line-height:1.05;color:var(--text)}
+h1 em{font-style:italic;color:var(--accent)}
+.hdr-sub{font-size:12px;color:var(--muted);margin-top:6px;font-weight:300;letter-spacing:0.02em}
+
+/* ── KEYS ── */
+.keys{background:var(--s1);border:1px solid var(--border);border-radius:var(--r-lg);padding:16px;margin-bottom:22px}
+.keys-hd{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:12px}
+.key-row{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.key-row:last-child{margin-bottom:0}
+.kdot{width:6px;height:6px;border-radius:50%;background:var(--dim);flex-shrink:0;transition:all 0.3s}
+.kdot.on{background:var(--accent);box-shadow:0 0 8px var(--accent)}
+.kdot.partial{background:var(--yellow)}
+.klabel{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);width:72px;flex-shrink:0}
+.kinput-wrap{flex:1;position:relative}
+.kinput{background:var(--s2);border:1px solid var(--border);border-radius:6px;padding:7px 30px 7px 10px;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:10px;width:100%;outline:none;transition:border-color 0.2s}
+.kinput:focus{border-color:var(--accent)}
+.kinput::placeholder{color:var(--dim)}
+.keye{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);cursor:pointer;font-size:11px;line-height:1}
+.kstat{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);width:60px;text-align:right;flex-shrink:0}
+.kstat.on{color:var(--accent)}
+.kstat.warn{color:var(--yellow)}
+.kdivider{height:1px;background:var(--border);margin:8px 0}
+
+/* ── TABS ── */
+.tabs{display:flex;gap:3px;background:var(--s1);border:1px solid var(--border);border-radius:var(--r-lg);padding:4px;margin-bottom:24px}
+.tab{flex:1;padding:9px 8px;border:none;background:transparent;color:var(--muted);font-family:'Outfit',sans-serif;font-size:12px;font-weight:500;cursor:pointer;border-radius:8px;transition:all 0.2s;white-space:nowrap}
+.tab.active{background:var(--s3);color:var(--text);border:1px solid var(--border2)}
+.tab .tbadge{display:inline-block;background:var(--accent);color:#0a0b09;border-radius:100px;font-size:9px;font-weight:700;padding:1px 6px;margin-left:4px;vertical-align:middle}
+
+/* ── CARDS ── */
+.card{background:var(--s1);border:1px solid var(--border);border-radius:var(--r-lg);padding:20px;margin-bottom:14px}
+.card-sm{padding:14px}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:500;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.stat-label{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:6px}
+.stat-val{font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--text)}
+.stat-sub{font-size:11px;color:var(--muted);margin-top:3px}
+.drow{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);font-size:13px}
+.drow:last-child{border-bottom:none}
+.dkey{color:var(--muted)}
+.dval{font-family:'JetBrains Mono',monospace;font-size:12px}
+.dval.g{color:var(--green)}
+.dval.w{color:var(--yellow)}
+.dval.b{color:var(--red)}
+.divider{height:1px;background:var(--border);margin:20px 0}
+
+/* ── ENERGY BAR ── */
+.ebar-wrap{display:flex;flex-direction:column;gap:7px}
+.ebar-row{display:flex;align-items:center;gap:10px}
+.ebar-lbl{font-family:'JetBrains Mono',monospace;font-size:11px;width:18px;color:var(--muted)}
+.ebar-bg{flex:1;height:5px;background:var(--s2);border-radius:3px;overflow:hidden}
+.ebar-fill{height:100%;border-radius:3px}
+.ebar-pct{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);width:32px;text-align:right}
+
+/* ── PROPERTY CARDS ── */
+.prop-grid{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.prop-card{background:var(--s2);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;display:flex;cursor:pointer;transition:border-color 0.2s,transform 0.15s;animation:fadeUp 0.3s ease both}
+.prop-card:hover{border-color:var(--accent2);transform:translateY(-1px)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.prop-img{width:120px;min-width:120px;background:var(--s3);position:relative;overflow:hidden;flex-shrink:0}
+.prop-img img{width:100%;height:100%;object-fit:cover;display:block}
+.prop-img-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:28px}
+.prop-body{flex:1;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.prop-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px}
+.prop-adres{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:500;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prop-score-wrap{flex-shrink:0;text-align:right}
+.prop-score{font-family:'Cormorant Garamond',serif;font-size:32px;line-height:1}
+.prop-score.g{color:var(--green)}
+.prop-score.w{color:var(--yellow)}
+.prop-score.b{color:var(--red)}
+.prop-verdict{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.08em;margin-top:2px}
+.prop-verdict.g{color:var(--green)}
+.prop-verdict.w{color:var(--yellow)}
+.prop-verdict.b{color:var(--red)}
+.prop-chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-family:'JetBrains Mono',monospace;font-size:9px;padding:3px 8px;border-radius:100px;border:1px solid var(--border2);color:var(--muted);letter-spacing:0.04em;white-space:nowrap}
+.chip.accent{border-color:rgba(212,240,114,0.3);color:var(--accent)}
+.chip.warn{border-color:rgba(240,212,114,0.3);color:var(--yellow)}
+.chip.bad{border-color:rgba(240,114,114,0.3);color:var(--red)}
+.label-badge{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500}
+.lbl-A,.lbl-B{background:rgba(212,240,114,0.15);color:var(--green)}
+.lbl-C{background:rgba(212,240,114,0.1);color:var(--accent2)}
+.lbl-D{background:rgba(240,212,114,0.15);color:var(--yellow)}
+.lbl-E,.lbl-F,.lbl-G{background:rgba(240,114,114,0.15);color:var(--red)}
+
+/* ── INPUTS ── */
+.ilabel{display:block;font-size:11px;color:var(--muted);margin-bottom:5px;font-weight:500}
+.irow{display:flex;gap:10px;margin-bottom:14px}
+input[type=text],input[type=number],input[type=password]{background:var(--s1);border:1px solid var(--border);border-radius:8px;padding:11px 14px;color:var(--text);font-family:'Outfit',sans-serif;font-size:14px;width:100%;outline:none;transition:border-color 0.2s}
+input:focus{border-color:var(--accent)}
+input::placeholder{color:var(--dim)}
+.irow input:first-child{flex:3}
+.irow input:last-child{flex:1}
+.igrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+
+/* ── BUTTONS ── */
+.btn{width:100%;padding:13px;background:var(--accent);color:#0a0b09;border:none;border-radius:8px;font-family:'Outfit',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:opacity 0.2s,transform 0.1s;letter-spacing:0.01em}
+.btn:hover{opacity:0.9}
+.btn:active{transform:scale(0.99)}
+.btn:disabled{opacity:0.35;cursor:not-allowed}
+.btn-ghost{background:transparent;color:var(--accent);border:1px solid rgba(212,240,114,0.25);margin-bottom:12px}
+.btn-ghost:hover{background:var(--accent-dim)}
+
+/* ── RESULT BLOCK ── */
+.result{background:var(--s2);border:1px solid var(--border);border-radius:var(--r-lg);padding:22px;margin-top:20px;animation:fadeUp 0.3s ease}
+.score-hero{display:flex;align-items:center;gap:20px;margin-bottom:6px}
+.score-big{font-family:'Cormorant Garamond',serif;font-size:64px;line-height:1}
+.score-big.g{color:var(--green)}
+.score-big.w{color:var(--yellow)}
+.score-big.b{color:var(--red)}
+.verdict-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:100px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;letter-spacing:0.06em;margin-top:8px}
+.verdict-pill.g{background:rgba(212,240,114,0.1);color:var(--green);border:1px solid rgba(212,240,114,0.25)}
+.verdict-pill.w{background:rgba(240,212,114,0.1);color:var(--yellow);border:1px solid rgba(240,212,114,0.25)}
+.verdict-pill.b{background:rgba(240,114,114,0.1);color:var(--red);border:1px solid rgba(240,114,114,0.25)}
+.checklist{display:flex;flex-direction:column;gap:7px;margin-top:12px}
+.chk{display:flex;align-items:center;gap:10px;font-size:13px;padding:9px 12px;border-radius:7px;background:var(--s1)}
+.chk-txt{color:var(--muted);flex:1;font-size:12px}
+.chk-pts{font-family:'JetBrains Mono',monospace;font-size:10px}
+.chk-pts.g{color:var(--green)}
+.chk-pts.w{color:var(--yellow)}
+.chk-pts.b{color:var(--red)}
+.ai-block{margin-top:16px;padding-top:16px;border-top:1px solid var(--border);font-size:13px;line-height:1.75;color:var(--muted)}
+.ai-block strong{color:var(--text)}
+
+/* ── SCANNER PHOTO ── */
+.scan-photo{width:100%;height:200px;background:var(--s2);border-radius:10px;overflow:hidden;margin-bottom:16px;display:none}
+.scan-photo img{width:100%;height:100%;object-fit:cover}
+
+/* ── CHAT ── */
+.chat-wrap{display:flex;flex-direction:column;height:540px;background:var(--s1);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden}
+.chat-top{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.chat-title{font-family:'Cormorant Garamond',serif;font-size:17px}
+.chat-sub{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);margin-top:2px}
+.chat-badge{font-family:'JetBrains Mono',monospace;font-size:9px;padding:3px 9px;border-radius:100px;border:1px solid var(--border);color:var(--muted)}
+.chat-badge.live{color:var(--accent);border-color:rgba(212,240,114,0.3);background:rgba(212,240,114,0.05)}
+.chat-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.chat-msgs::-webkit-scrollbar{width:3px}
+.chat-msgs::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+.msg{max-width:84%;animation:fadeUp 0.2s ease}
+.msg.u{align-self:flex-end}
+.msg.a{align-self:flex-start}
+.msg-bub{padding:10px 14px;border-radius:10px;font-size:13px;line-height:1.6}
+.msg.u .msg-bub{background:var(--accent);color:#0a0b09;border-bottom-right-radius:3px;font-weight:500}
+.msg.a .msg-bub{background:var(--s2);color:var(--muted);border:1px solid var(--border);border-bottom-left-radius:3px}
+.msg.a .msg-bub strong{color:var(--text)}
+.msg-time{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--dim);margin-top:3px;padding:0 4px}
+.msg.u .msg-time{text-align:right}
+.chat-sugg{padding:0 14px 10px;display:flex;flex-wrap:wrap;gap:5px}
+.sugg{background:var(--s2);border:1px solid var(--border);border-radius:100px;padding:4px 11px;font-size:11px;color:var(--muted);cursor:pointer;transition:all 0.2s}
+.sugg:hover{border-color:var(--accent);color:var(--accent)}
+.chat-inp-area{padding:10px 12px;border-top:1px solid var(--border);display:flex;gap:8px}
+.chat-inp{flex:1;background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--text);font-family:'Outfit',sans-serif;font-size:13px;outline:none;height:40px;transition:border-color 0.2s}
+.chat-inp:focus{border-color:var(--accent)}
+.chat-inp::placeholder{color:var(--dim)}
+.chat-send{padding:10px 16px;background:var(--accent);color:#0a0b09;border:none;border-radius:8px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:opacity 0.2s;flex-shrink:0}
+.chat-send:hover{opacity:0.9}
+.chat-send:disabled{opacity:0.35;cursor:not-allowed}
+.typing{display:flex;gap:4px;align-items:center;padding:4px 0}
+.tdot{width:5px;height:5px;border-radius:50%;background:var(--dim);animation:bounce 1.2s infinite}
+.tdot:nth-child(2){animation-delay:0.2s}
+.tdot:nth-child(3){animation-delay:0.4s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:0.4}30%{transform:translateY(-4px);opacity:1}}
+
+/* ── LOADING ── */
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(0,0,0,0.15);border-top-color:#0a0b09;border-radius:50%;animation:spin 0.7s linear infinite;vertical-align:middle;margin-right:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-state{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;color:var(--muted);gap:12px}
+.loading-state .sp2{width:28px;height:28px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 0.8s linear infinite}
+.loading-state p{font-size:12px;font-family:'JetBrains Mono',monospace}
+.empty-state{text-align:center;padding:40px 20px;color:var(--muted)}
+.empty-state .ico{font-size:32px;margin-bottom:12px}
+.empty-state p{font-size:13px;line-height:1.6}
+
+/* ── SHORTLIST HEADER ── */
+.shortlist-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.score-filter{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.score-filter input[type=range]{-webkit-appearance:none;width:80px;height:3px;background:var(--border);border-radius:2px;outline:none}
+.score-filter input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:var(--accent);cursor:pointer}
+.score-filter-val{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--accent);min-width:24px}
+
+/* ── SOURCE TAG ── */
+.stag{display:inline-flex;font-family:'JetBrains Mono',monospace;font-size:8px;border-radius:3px;padding:2px 5px;margin-left:4px;vertical-align:middle}
+.stag.live{color:var(--accent);background:rgba(212,240,114,0.07);border:1px solid rgba(212,240,114,0.2)}
+.stag.mock{color:var(--yellow);background:rgba(240,212,114,0.07);border:1px solid rgba(240,212,114,0.2)}
+
+@media(max-width:520px){
+  .grid2,.grid3,.igrid{grid-template-columns:1fr}
+  .prop-card{flex-direction:column}
+  .prop-img{width:100%;height:140px;min-width:unset}
+  .tabs .tab{font-size:11px;padding:8px 6px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- HEADER -->
+  <div class="hdr">
+    <div class="hdr-left">
+      <div class="hdr-eyebrow">Vastgoedanalyse · Amstelveen</div>
+      <h1>Opknapwoning<br/><em>Finder</em></h1>
+      <p class="hdr-sub">Realworks Wonen API · Energielabel · WOZ · AI-analyse</p>
+    </div>
+  </div>
+
+  <!-- KEYS -->
+  <div class="keys">
+    <div class="keys-hd">API Configuratie</div>
+    <div class="key-row">
+      <div class="kdot" id="dot-ant"></div>
+      <span class="klabel">Anthropic</span>
+      <div class="kinput-wrap">
+        <input type="password" class="kinput" id="k-ant" placeholder="sk-ant-..." oninput="hk('ant')"/>
+        <button class="keye" onclick="tk('ant')">👁</button>
+      </div>
+      <span class="kstat" id="s-ant">Geen key</span>
+    </div>
+    <div class="kdivider"></div>
+    <div class="key-row">
+      <div class="kdot" id="dot-rw"></div>
+      <span class="klabel">RW Token</span>
+      <div class="kinput-wrap">
+        <input type="password" class="kinput" id="k-rw" placeholder="Realworks API token..." oninput="hk('rw')"/>
+        <button class="keye" onclick="tk('rw')">👁</button>
+      </div>
+      <span class="kstat" id="s-rw">Geen token</span>
+    </div>
+    <div class="kdivider"></div>
+    <div class="key-row">
+      <div class="kdot" id="dot-ep"></div>
+      <span class="klabel">EP-Online</span>
+      <div class="kinput-wrap">
+        <input type="password" class="kinput" id="k-ep" placeholder="Niet nodig — label zit in Wonen API" oninput="hk('ep')"/>
+      </div>
+      <span class="kstat" id="s-ep" style="color:var(--accent);font-size:8px">Via Wonen ✓</span>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" onclick="sw('markt')">Markt</button>
+    <button class="tab" onclick="sw('shortlist')">Shortlist <span class="tbadge" id="sl-badge" style="display:none">0</span></button>
+    <button class="tab" onclick="sw('scanner')">Scanner</button>
+    <button class="tab" onclick="sw('chat')">Chat</button>
+  </div>
+
+  <!-- ══ MARKT ══ -->
+  <div id="tab-markt">
+    <button class="btn btn-ghost" id="load-btn" onclick="loadWonen()">↓ Laad Amstelveen markt via Realworks</button>
+
+    <div class="grid3" style="margin-bottom:14px">
+      <div class="card card-sm"><div class="stat-label">Gem. prijs/m²</div><div class="stat-val" id="st-prijs">€4.850</div><div class="stat-sub" id="st-sub">demo</div></div>
+      <div class="card card-sm"><div class="stat-label">Listings geladen</div><div class="stat-val" id="st-count">—</div><div class="stat-sub">Amstelveen</div></div>
+      <div class="card card-sm"><div class="stat-label">Gem. score</div><div class="stat-val" id="st-score">—</div><div class="stat-sub">van 100</div></div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px">
+      <div class="sec-title">Energielabels <span class="stag mock" id="label-tag">demo</span></div>
+      <div class="ebar-wrap" id="label-bars">
+        <div class="ebar-row"><span class="ebar-lbl">A</span><div class="ebar-bg"><div class="ebar-fill" style="width:18%;background:#d4f072"></div></div><span class="ebar-pct">18%</span></div>
+        <div class="ebar-row"><span class="ebar-lbl">B</span><div class="ebar-bg"><div class="ebar-fill" style="width:22%;background:#b8d460"></div></div><span class="ebar-pct">22%</span></div>
+        <div class="ebar-row"><span class="ebar-lbl">C</span><div class="ebar-bg"><div class="ebar-fill" style="width:20%;background:#96b850"></div></div><span class="ebar-pct">20%</span></div>
+        <div class="ebar-row"><span class="ebar-lbl">D</span><div class="ebar-bg"><div class="ebar-fill" style="width:17%;background:#f0d472"></div></div><span class="ebar-pct">17%</span></div>
+        <div class="ebar-row"><span class="ebar-lbl">E</span><div class="ebar-bg"><div class="ebar-fill" style="width:13%;background:#f0a840"></div></div><span class="ebar-pct">13%</span></div>
+        <div class="ebar-row"><span class="ebar-lbl">F</span><div class="ebar-bg"><div class="ebar-fill" style="width:7%;background:#f07272"></div></div><span class="ebar-pct">7%</span></div>
+        <div class="ebar-row"><span class="ebar-lbl">G</span><div class="ebar-bg"><div class="ebar-fill" style="width:3%;background:#d04040"></div></div><span class="ebar-pct">3%</span></div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card card-sm">
+        <div class="stat-label" style="margin-bottom:10px">Ideaal profiel</div>
+        <div class="drow"><span class="dkey">Bouwjaar</span><span class="dval">vóór 1985</span></div>
+        <div class="drow"><span class="dkey">Energielabel</span><span class="dval w">D / E / F</span></div>
+        <div class="drow"><span class="dkey">Korting</span><span class="dval g">> 10% /m²</span></div>
+        <div class="drow"><span class="dkey">WOZ</span><span class="dval g">Vraag < WOZ</span></div>
+      </div>
+      <div class="card card-sm">
+        <div class="stat-label" style="margin-bottom:10px">Beste wijken</div>
+        <div class="drow"><span class="dkey">Groenelaan</span><span class="dval g">−14% /m²</span></div>
+        <div class="drow"><span class="dkey">Stadshart</span><span class="dval g">−11% /m²</span></div>
+        <div class="drow"><span class="dkey">Westwijk</span><span class="dval w">−8% /m²</span></div>
+        <div class="drow"><span class="dkey">Bankras</span><span class="dval w">−7% /m²</span></div>
+      </div>
+    </div>
+
+    <div id="markt-listings"></div>
+  </div>
+
+  <!-- ══ SHORTLIST ══ -->
+  <div id="tab-shortlist" style="display:none">
+    <div class="shortlist-hdr">
+      <div class="sec-title" style="margin-bottom:0">Top woningen</div>
+      <div class="score-filter">
+        Min score: <input type="range" id="sl-filter" min="0" max="100" value="60" oninput="renderShortlist()"/>
+        <span class="score-filter-val" id="sl-val">60</span>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:16px">Woningen die voldoen aan je score drempel — klik om te analyseren</p>
+    <div id="shortlist-content">
+      <div class="empty-state"><div class="ico">🏠</div><p>Laad eerst de markt via de <strong>Markt</strong> tab<br/>om woningen te zien</p></div>
+    </div>
+  </div>
+
+  <!-- ══ SCANNER ══ -->
+  <div id="tab-scanner" style="display:none">
+    <div class="card">
+      <div class="sec-title" style="margin-bottom:16px">Woningscanner</div>
+      <div id="scan-photo" class="scan-photo"><img id="scan-img" src="" alt=""/></div>
+      <label class="ilabel">Adres</label>
+      <div class="irow">
+        <input type="text" id="straat" placeholder="Straatnaam + huisnummer"/>
+        <input type="text" id="postcode" placeholder="1234AB"/>
+      </div>
+      <div class="igrid">
+        <div><label class="ilabel">Vraagprijs (€)</label><input type="number" id="vraagprijs" placeholder="425000"/></div>
+        <div><label class="ilabel">Buurtprijs /m² (€)</label><input type="number" id="buurtprijs" placeholder="4850"/></div>
+        <div><label class="ilabel">Oppervlak (m²)</label><input type="number" id="oppervlak" placeholder="95"/></div>
+        <div><label class="ilabel">WOZ-waarde (€)</label><input type="number" id="woz" placeholder="460000"/></div>
+        <div><label class="ilabel">Energielabel</label><input type="text" id="energielabel" placeholder="A B C D E F G" maxlength="1" style="text-transform:uppercase"/></div>
+        <div><label class="ilabel">Bouwjaar</label><input type="number" id="bouwjaar" placeholder="1972"/></div>
+      </div>
+      <button class="btn" id="scan-btn" onclick="analyzeProperty()">Analyseer woning</button>
+    </div>
+    <div id="result-area"></div>
+  </div>
+
+  <!-- ══ CHAT ══ -->
+  <div id="tab-chat" style="display:none">
+    <div class="chat-wrap">
+      <div class="chat-top">
+        <div>
+          <div class="chat-title">Vastgoedanalist</div>
+          <div class="chat-sub">Stel vragen over listings, markt of analyses</div>
+        </div>
+        <div class="chat-badge" id="chat-badge">0 woningen</div>
+      </div>
+      <div class="chat-msgs" id="chat-msgs">
+        <div class="msg a">
+          <div class="msg-bub">👋 Hoi! Ik ben je vastgoedanalist voor Amstelveen.<br/><br/>Laad de markt via de <strong>Markt</strong> tab — dan kan ik alle listings analyseren, vergelijken en de beste deals uitlichten.</div>
+        </div>
+      </div>
+      <div class="chat-sugg" id="chat-sugg">
+        <span class="sugg" onclick="ss(this)">Wat is het ideale profiel?</span>
+        <span class="sugg" onclick="ss(this)">Hoe bereken ik renovatiemarge?</span>
+        <span class="sugg" onclick="ss(this)">Welke bouwperiode is het interessantst?</span>
+      </div>
+      <div class="chat-inp-area">
+        <input class="chat-inp" id="chat-inp" placeholder="Stel een vraag..." onkeydown="if(event.key==='Enter')sendChat()"/>
+        <button class="chat-send" id="chat-btn" onclick="sendChat()">→</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script>
+// ── STATE ──
+const K={ant:'',rw:'',ep:''};
+const VIS={ant:false,rw:false,ep:false};
+let allProps=[];
+let scanPhotoUrl='';
+
+// ── KEY MANAGEMENT ──
+function hk(id){
+  const v=document.getElementById('k-'+id).value.trim();
+  K[id]=v;
+  const dot=document.getElementById('dot-'+id);
+  const st=document.getElementById('s-'+id);
+  if(id==='ant'){
+    if(v.startsWith('sk-ant-')&&v.length>20){dot.className='kdot on';st.textContent='✓ Actief';st.className='kstat on';}
+    else if(v.length>0){dot.className='kdot partial';st.textContent='Ongeldig';st.className='kstat warn';}
+    else{dot.className='kdot';st.textContent='Geen key';st.className='kstat';}
+  } else if(id==='rw'){
+    if(v.length>10){dot.className='kdot on';st.textContent='✓ Actief';st.className='kstat on';}
+    else if(v.length>0){dot.className='kdot partial';st.textContent='Te kort';st.className='kstat warn';}
+    else{dot.className='kdot';st.textContent='Geen token';st.className='kstat';}
+  }
+}
+function tk(id){
+  VIS[id]=!VIS[id];
+  const inp=document.getElementById('k-'+id);
+  const btn=inp.parentElement.querySelector('.keye');
+  inp.type=VIS[id]?'text':'password';
+  if(btn)btn.textContent=VIS[id]?'🙈':'👁';
+}
+
+// ── TABS ──
+function sw(tab){
+  ['markt','shortlist','scanner','chat'].forEach(t=>{
+    document.getElementById('tab-'+t).style.display=t===tab?'block':'none';
+  });
+  document.querySelectorAll('.tab').forEach((t,i)=>{
+    t.classList.toggle('active',['markt','shortlist','scanner','chat'][i]===tab);
+  });
+  if(tab==='shortlist')renderShortlist();
+  if(tab==='chat')updateChatBadge();
+}
+
+// ── SCORING ──
+function score(p){
+  let s=0;const chks=[];
+  const ppm=p.vraagprijs/p.oppervlak;
+  const kor=((p.buurtprijs-ppm)/p.buurtprijs)*100;
+  if(kor>=15){s+=30;chks.push({i:'✅',t:`Prijs/m² €${Math.round(ppm)} — ${Math.round(kor)}% onder buurtgem.`,c:'g',p:'+30'});}
+  else if(kor>=8){s+=18;chks.push({i:'⚠️',t:`Prijs/m² €${Math.round(ppm)} — ${Math.round(kor)}% onder buurtgem.`,c:'w',p:'+18'});}
+  else{s+=5;chks.push({i:'❌',t:`Prijs/m² €${Math.round(ppm)} — slechts ${Math.round(kor)}% onder buurtgem.`,c:'b',p:'+5'});}
+  const lbl=p.energielabel||'E';
+  const ls={'A':5,'B':8,'C':15,'D':22,'E':28,'F':30,'G':30}[lbl]||15;
+  s+=ls;
+  if(['E','F','G'].includes(lbl))chks.push({i:'✅',t:`Energielabel ${lbl} — groot renovatiepotentieel`,c:'g',p:`+${ls}`});
+  else if(lbl==='D')chks.push({i:'⚠️',t:`Energielabel D — matig renovatiepotentieel`,c:'w',p:`+${ls}`});
+  else chks.push({i:'❌',t:`Energielabel ${lbl} — weinig renovatiewinst`,c:'b',p:`+${ls}`});
+  if(p.woz){
+    if(p.vraagprijs<p.woz){s+=20;chks.push({i:'✅',t:`Vraagprijs €${fmt(p.vraagprijs)} onder WOZ €${fmt(p.woz)}`,c:'g',p:'+20'});}
+    else if(p.vraagprijs<p.woz*1.05){s+=10;chks.push({i:'⚠️',t:`Vraagprijs iets boven WOZ`,c:'w',p:'+10'});}
+    else chks.push({i:'❌',t:`Vraagprijs significant boven WOZ`,c:'b',p:'+0'});
+  } else chks.push({i:'—',t:'WOZ niet beschikbaar',c:'w',p:'?'});
+  const bj=parseInt(p.bouwjaar)||1975;
+  if(bj<1975){s+=20;chks.push({i:'✅',t:`Bouwjaar ${bj} — pre-isolatienorm`,c:'g',p:'+20'});}
+  else if(bj<1992){s+=12;chks.push({i:'⚠️',t:`Bouwjaar ${bj} — matige isolatie`,c:'w',p:'+12'});}
+  else{s+=4;chks.push({i:'❌',t:`Bouwjaar ${bj} — relatief modern`,c:'b',p:'+4'});}
+  return{score:Math.min(s,100),chks,kor:Math.round(kor),ppm:Math.round(ppm)};
+}
+function cls(s){return s>=65?'g':s>=40?'w':'b'}
+function verdict(s){return s>=65?'KOOP':s>=40?'TWIJFEL':'NIET DOEN'}
+function fmt(n){return n?'€'+Math.round(n).toLocaleString('nl-NL'):'—'}
+
+// ── LOAD WONEN API ──
+async function loadWonen(){
+  if(!K.rw){alert('Vul je Realworks token in.');return;}
+  const btn=document.getElementById('load-btn');
+  const lst=document.getElementById('markt-listings');
+  btn.disabled=true;btn.innerHTML='<span class="spinner"></span>Laden...';
+  lst.innerHTML=`<div class="loading-state"><div class="sp2"></div><p>Amstelveen listings ophalen...</p></div>`;
+  try{
+    const r=await fetch('/api/wonen?plaats=Amstelveen&status=BESCHIKBAAR&actief=true&aantal=100',{
+      headers:{'x-rw-token':K.rw}
+    });
+    const data=await r.json();
+    if(!r.ok){lst.innerHTML=`<div class="empty-state"><div class="ico">⚠️</div><p>${data.error||'Realworks fout'}</p></div>`;btn.disabled=false;btn.textContent='↓ Vernieuwen';return;}
+    const res=data.resultaten||[];
+    if(res.length===0){lst.innerHTML=`<div class="empty-state"><div class="ico">📭</div><p>Geen actieve listings gevonden.<br/>Controleer of KP data heeft vrijgegeven.</p></div>`;btn.disabled=false;btn.textContent='↓ Vernieuwen';return;}
+
+    // Map & score
+    allProps=[];
+    const labelCounts={};
+    res.forEach(obj=>{
+      const adr=obj.adres||{};
+      const alg=obj.algemeen||{};
+      const fin=obj.financieel?.overdracht||{};
+      const media=obj.media||[];
+      const straat=`${adr.straat||''} ${adr.huisnummer?.hoofdnummer||''}${adr.huisnummer?.toevoeging?` ${adr.huisnummer.toevoeging}`:''}`.trim();
+      const postcode=adr.postcode||'';
+      const plaats=adr.plaats||'Amstelveen';
+      const vraagprijs=fin.koopprijs||0;
+      const oppervlak=alg.woonoppervlakte||0;
+      const bouwjaar=alg.bouwjaar||'';
+      const energielabel=(alg.energieklasse||'').replace(/[^A-G]/g,'')||'';
+      const woz=fin.wozWaarde||null;
+      const foto=media.find(m=>m.soort==='HOOFDFOTO')?.link||media[0]?.link||'';
+      const buurtprijs=4850;
+      if(vraagprijs>0&&oppervlak>0){
+        const sc=score({straat,postcode,vraagprijs,buurtprijs,oppervlak,woz,energielabel,bouwjaar});
+        allProps.push({straat,postcode,plaats,vraagprijs,buurtprijs,oppervlak,woz,energielabel,bouwjaar,foto,...sc,ppm:sc.ppm});
+        if(energielabel)labelCounts[energielabel]=(labelCounts[energielabel]||0)+1;
+      }
+    });
+    allProps.sort((a,b)=>b.score-a.score);
+
+    // Update stats
+    const avgPpm=Math.round(allProps.reduce((s,p)=>s+p.ppm,0)/allProps.length);
+    const avgScore=Math.round(allProps.reduce((s,p)=>s+p.score,0)/allProps.length);
+    document.getElementById('st-prijs').textContent='€'+avgPpm.toLocaleString('nl-NL');
+    document.getElementById('st-sub').textContent='live Realworks';
+    document.getElementById('st-count').textContent=allProps.length;
+    document.getElementById('st-score').textContent=avgScore;
+
+    // Energy bars
+    const total=Object.values(labelCounts).reduce((a,b)=>a+b,0)||1;
+    const colors={A:'#d4f072',B:'#b8d460',C:'#96b850',D:'#f0d472',E:'#f0a840',F:'#f07272',G:'#d04040'};
+    if(Object.keys(labelCounts).length>0){
+      document.getElementById('label-bars').innerHTML=['A','B','C','D','E','F','G'].map(l=>{
+        const pct=Math.round((labelCounts[l]||0)/total*100);
+        return `<div class="ebar-row"><span class="ebar-lbl">${l}</span><div class="ebar-bg"><div class="ebar-fill" style="width:${pct}%;background:${colors[l]}"></div></div><span class="ebar-pct">${pct}%</span></div>`;
+      }).join('');
+      document.getElementById('label-tag').className='stag live';
+      document.getElementById('label-tag').textContent='live';
+    }
+
+    // Shortlist badge
+    updateShortlistBadge();
+    updateChatBadge();
+
+    // Top 5 in markt
+    const top5=allProps.slice(0,5);
+    lst.innerHTML=`<div class="sec-title" style="margin-top:20px;margin-bottom:12px">Top listings <span style="font-size:13px;color:var(--muted);font-family:'Outfit'">(${allProps.length} totaal geladen)</span></div>`+
+      `<div class="prop-grid">${top5.map(p=>propCard(p)).join('')}</div>`+
+      (allProps.length>5?`<p style="text-align:center;margin-top:12px;font-size:12px;color:var(--muted)">Zie <a href="#" onclick="sw('shortlist');return false" style="color:var(--accent);text-decoration:none">Shortlist</a> voor alle gefilterde woningen</p>`:'');
+
+  }catch(e){lst.innerHTML=`<div class="empty-state"><div class="ico">⚠️</div><p>${e.message}</p></div>`;}
+  btn.disabled=false;btn.textContent='↓ Vernieuwen';
+}
+
+function propCard(p,delay=0){
+  const c=cls(p.score);
+  const v=verdict(p.score);
+  const lbl=p.energielabel||'?';
+  const foto=p.foto?p.foto.replace(/(\?.*)?$/, '?resize=2'):'';
+  return `<div class="prop-card" style="animation-delay:${delay}ms" onclick="openScanner('${p.straat.replace(/'/g,"\\'")}','${p.postcode}',${p.vraagprijs},${p.buurtprijs},${p.oppervlak},${p.woz||0},'${p.energielabel}','${p.bouwjaar}','${foto.replace(/'/g,"\\'")}')">
+    <div class="prop-img">${foto?`<img src="${foto}" alt="" onerror="this.parentElement.innerHTML='<div class=\\'prop-img-placeholder\\'>🏠</div>'">`:'<div class="prop-img-placeholder">🏠</div>'}</div>
+    <div class="prop-body">
+      <div class="prop-top">
+        <div>
+          <div class="prop-adres">${p.straat}</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">${p.postcode} ${p.plaats}</div>
+        </div>
+        <div class="prop-score-wrap">
+          <div class="prop-score ${c}">${p.score}</div>
+          <div class="prop-verdict ${c}">${v}</div>
+        </div>
+      </div>
+      <div class="prop-chips">
+        <span class="chip">${fmt(p.vraagprijs)}</span>
+        <span class="chip">${p.oppervlak}m²</span>
+        <span class="chip">€${p.ppm}/m²</span>
+        ${p.bouwjaar?`<span class="chip">bj ${p.bouwjaar}</span>`:''}
+        ${lbl&&lbl!=='?'?`<span class="chip ${['E','F','G'].includes(lbl)?'accent':lbl==='D'?'warn':''} label-badge lbl-${lbl}">${lbl}</span>`:''}
+        ${p.woz?`<span class="chip">WOZ ${fmt(p.woz)}</span>`:''}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderShortlist(){
+  const minScore=parseInt(document.getElementById('sl-filter').value);
+  document.getElementById('sl-val').textContent=minScore;
+  const filtered=allProps.filter(p=>p.score>=minScore);
+  const el=document.getElementById('shortlist-content');
+  if(allProps.length===0){
+    el.innerHTML=`<div class="empty-state"><div class="ico">🏠</div><p>Laad eerst de markt via de <strong>Markt</strong> tab</p></div>`;
+    return;
+  }
+  if(filtered.length===0){
+    el.innerHTML=`<div class="empty-state"><div class="ico">🔍</div><p>Geen woningen met score ≥ ${minScore}.<br/>Verlaag de drempel om meer te zien.</p></div>`;
+    return;
+  }
+  el.innerHTML=`<div class="prop-grid">${filtered.map((p,i)=>propCard(p,i*40)).join('')}</div>`;
+}
+
+function updateShortlistBadge(){
+  const badge=document.getElementById('sl-badge');
+  const minScore=parseInt(document.getElementById('sl-filter')?.value||60);
+  const n=allProps.filter(p=>p.score>=minScore).length;
+  badge.textContent=n;
+  badge.style.display=n>0?'inline':'none';
+}
+
+// ── SCANNER ──
+function openScanner(straat,postcode,vraagprijs,buurtprijs,oppervlak,woz,energielabel,bouwjaar,foto){
+  document.getElementById('straat').value=straat;
+  document.getElementById('postcode').value=postcode;
+  document.getElementById('vraagprijs').value=vraagprijs;
+  document.getElementById('buurtprijs').value=buurtprijs;
+  document.getElementById('oppervlak').value=oppervlak;
+  document.getElementById('woz').value=woz||'';
+  document.getElementById('energielabel').value=energielabel||'';
+  document.getElementById('bouwjaar').value=bouwjaar||'';
+  scanPhotoUrl=foto||'';
+  const ph=document.getElementById('scan-photo');
+  const im=document.getElementById('scan-img');
+  if(foto){ph.style.display='block';im.src=foto;}
+  else{ph.style.display='none';}
+  sw('scanner');
+  analyzeProperty();
+}
+
+async function analyzeProperty(){
+  const straat=document.getElementById('straat').value;
+  const postcode=document.getElementById('postcode').value;
+  const vraagprijs=parseFloat(document.getElementById('vraagprijs').value);
+  const buurtprijs=parseFloat(document.getElementById('buurtprijs').value)||4850;
+  const oppervlak=parseFloat(document.getElementById('oppervlak').value);
+  const woz=parseFloat(document.getElementById('woz').value)||null;
+  const energielabel=document.getElementById('energielabel').value.toUpperCase().trim()||'E';
+  const bouwjaar=document.getElementById('bouwjaar').value||'1975';
+  if(!straat||!vraagprijs||!oppervlak){alert('Vul minimaal adres, vraagprijs en oppervlak in.');return;}
+  const btn=document.getElementById('scan-btn');
+  btn.disabled=true;btn.innerHTML='<span class="spinner"></span>Analyseren...';
+  document.getElementById('result-area').innerHTML='';
+  const d={straat,postcode,vraagprijs,buurtprijs,oppervlak,woz,energielabel,bouwjaar};
+  const {score:sc,chks,kor}=score(d);
+  const c=cls(sc);const v=verdict(sc);
+  // Update allProps if not already
+  const exists=allProps.findIndex(p=>p.straat===straat);
+  const entry={...d,score:sc,ratingLabel:v,kor,ppm:Math.round(vraagprijs/oppervlak),foto:scanPhotoUrl};
+  if(exists>=0)allProps[exists]=entry;else allProps.push(entry);
+  updateShortlistBadge();updateChatBadge();
+  // AI
+  let aiTxt='';
+  if(K.ant.startsWith('sk-ant-')){
+    try{
+      const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':K.ant,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+        body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:`Je bent een Nederlandse vastgoedanalist. Analyseer dit pand in Amstelveen in 4-5 zinnen. Wees concreet en direct.\n\nAdres: ${straat}, ${postcode}\nVraagprijs: ${fmt(vraagprijs)}\nPrijs/m²: €${Math.round(vraagprijs/oppervlak)} (${kor}% onder buurtgem. €${buurtprijs}/m²)\nEnergelabel: ${energielabel}\nBouwjaar: ${bouwjaar}\nWOZ: ${woz?fmt(woz):'onbekend'}\nScore: ${sc}/100 — ${v}\n\nGeef direct koopadvies. Benoem de sterkste kansen en risico's.`}]})});
+      if(r.ok){const dd=await r.json();aiTxt=dd.content?.find(b=>b.type==='text')?.text||'';}
+      else{const e=await r.json();aiTxt=`⚠️ ${e?.error?.message||'API fout'}`;}
+    }catch(e){aiTxt=`⚠️ ${e.message}`;}
+  }else{aiTxt='<em>Voeg je Anthropic key in voor AI-analyse.</em>';}
+  const chkHTML=chks.map(ch=>`<div class="chk"><span>${ch.i}</span><span class="chk-txt">${ch.t}</span><span class="chk-pts ${ch.c}">${ch.p}</span></div>`).join('');
+  document.getElementById('result-area').innerHTML=`
+    <div class="result">
+      <div class="score-hero">
+        <div class="score-big ${c}">${sc}</div>
+        <div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);margin-bottom:8px">SCORE /100</div>
+        <div class="verdict-pill ${c}">${v==='KOOP'?'🟢':v==='TWIJFEL'?'🟡':'🔴'} ${v}</div></div>
+      </div>
+      <div class="divider"></div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px">Checklist</div>
+      <div class="checklist">${chkHTML}</div>
+      <div class="divider"></div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px">Data</div>
+      <div class="drow"><span class="dkey">Energielabel</span><span class="dval">${energielabel} <span class="stag ${allProps.find(p=>p.straat===straat)?.energielabel?'live':'mock'}">${allProps.find(p=>p.straat===straat)?.energielabel?'Wonen API':'mock'}</span></span></div>
+      <div class="drow"><span class="dkey">Bouwjaar</span><span class="dval">${bouwjaar}</span></div>
+      <div class="drow"><span class="dkey">WOZ-waarde</span><span class="dval">${woz?fmt(woz):'—'}</span></div>
+      <div class="drow"><span class="dkey">Prijs/m²</span><span class="dval">€${Math.round(vraagprijs/oppervlak)}</span></div>
+      <div class="ai-block">${aiTxt}</div>
+    </div>`;
+  btn.disabled=false;btn.innerHTML='Analyseer woning';
+}
+
+// ── CHAT ──
+function updateChatBadge(){
+  const b=document.getElementById('chat-badge');
+  b.textContent=allProps.length+' woning'+(allProps.length!==1?'en':'');
+  b.className='chat-badge'+(allProps.length>0?' live':'');
+  if(allProps.length>0){
+    document.getElementById('chat-sugg').innerHTML=`
+      <span class="sugg" onclick="ss(this)">Welke woning is de beste deal?</span>
+      <span class="sugg" onclick="ss(this)">Vergelijk de top 3</span>
+      <span class="sugg" onclick="ss(this)">Wat zijn de risico's?</span>
+      <span class="sugg" onclick="ss(this)">Welk energielabel komt het meest voor?</span>`;
+  }
+}
+function buildCtx(){
+  if(allProps.length===0)return'Nog geen woningen geladen.';
+  return`GELADEN WONINGEN (${allProps.length}):\n\n`+allProps.slice(0,30).map((p,i)=>
+    `${i+1}. ${p.straat}, ${p.postcode}\n   ${fmt(p.vraagprijs)} | ${p.oppervlak}m² | €${p.ppm}/m² | bj ${p.bouwjaar} | label ${p.energielabel||'?'} | score ${p.score}/100 — ${p.ratingLabel||verdict(p.score)}`
+  ).join('\n\n');
+}
+async function sendChat(){
+  const inp=document.getElementById('chat-inp');
+  const msg=inp.value.trim();
+  if(!msg)return;
+  if(!K.ant.startsWith('sk-ant-')){appendMsg('a','⚠️ Voeg je Anthropic API key in om de chat te gebruiken.');return;}
+  inp.value='';
+  appendMsg('u',msg);
+  const tid=appendTyping();
+  document.getElementById('chat-btn').disabled=true;
+  const sys=`Je bent een Nederlandse vastgoedanalist gespecialiseerd in opknapwoningen in Amstelveen.\n\nMARKT:\n- Gem. prijs/m²: €4.850\n- Ideaal: bouwjaar <1985, label D/E/F, >10% onder buurtgem.\n\n${buildCtx()}\n\nAntwoord in het Nederlands. Direct en concreet. Gebruik bold voor nadruk.`;
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':K.ant,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:sys,messages:[{role:'user',content:msg}]})});
+    removeTyping(tid);
+    if(r.ok){const d=await r.json();appendMsg('a',d.content?.find(b=>b.type==='text')?.text||'Geen antwoord.');}
+    else{const e=await r.json();appendMsg('a',`⚠️ ${e?.error?.message||'API fout'}`);}
+  }catch(e){removeTyping(tid);appendMsg('a',`⚠️ ${e.message}`);}
+  document.getElementById('chat-btn').disabled=false;
+}
+function ss(el){document.getElementById('chat-inp').value=el.textContent;sendChat();}
+function appendMsg(role,txt){
+  const el=document.getElementById('chat-msgs');
+  const now=new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});
+  const d=document.createElement('div');
+  d.className=`msg ${role}`;
+  d.innerHTML=`<div class="msg-bub">${txt.replace(/\n/g,'<br/>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')}</div><div class="msg-time">${now}</div>`;
+  el.appendChild(d);el.scrollTop=el.scrollHeight;
+}
+function appendTyping(){
+  const el=document.getElementById('chat-msgs');
+  const id='t'+Date.now();
+  const d=document.createElement('div');
+  d.className='msg a';d.id=id;
+  d.innerHTML=`<div class="msg-bub"><div class="typing"><div class="tdot"></div><div class="tdot"></div><div class="tdot"></div></div></div>`;
+  el.appendChild(d);el.scrollTop=el.scrollHeight;
+  return id;
+}
+function removeTyping(id){const e=document.getElementById(id);if(e)e.remove();}
+</script>
+</body>
+</html>
